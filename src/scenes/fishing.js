@@ -35,8 +35,12 @@
       this.floatX = 0;
       this.floatY = 460;
       this.castT = 0;
-      this.castFrom = { x: HAND.x, y: HAND.y };
-      this.castTo = { x: 460, y: 452 };
+      const stage = this.spot.stage || {};
+      this.angler = { x: stage.ax === undefined ? ANGLER.x : stage.ax, y: stage.ay === undefined ? ANGLER.y : stage.ay, s: stage.as || ANGLER.s };
+      this.hand = { x: this.angler.x + 22, y: this.angler.y - 150 };
+      this.tip = { x: stage.tipX === undefined ? ROD_TIP.x : stage.tipX, y: stage.tipY === undefined ? ROD_TIP.y : stage.tipY };
+      this.castFrom = { x: this.hand.x, y: this.hand.y };
+      this.castTo = { x: stage.castX === undefined ? 470 : stage.castX, y: stage.castY === undefined ? 470 : stage.castY };
 
       this.waitT = 0;
       this.waitNeed = 4;
@@ -162,7 +166,7 @@
         x: 200 + p * 400 + this.rnd(-16, 16),
         y: 438 + this.rnd(0, 40)
       };
-      this.castFrom = { x: ROD_TIP.x, y: ROD_TIP.y };
+      this.castFrom = { x: this.tip.x, y: this.tip.y };
       this.castT = 0;
       this.state = 'cast';
       this.expr = 'sneaky';
@@ -446,9 +450,15 @@
       const sy = this.shake ? this.rnd(-this.shake, this.shake) * 0.5 : 0;
       ctx.translate(sx, sy);
 
-      this.drawSky(ctx);
-      this.drawWater(ctx);
-      this.drawDock(ctx);
+      const bgImg = this.deps.assets.img('bg-' + this.spot.id);
+      if (bgImg) {
+        ctx.drawImage(bgImg, 0, 0, W, SCENE_BOTTOM + 2);
+      } else {
+        this.drawSky(ctx);
+        this.drawDock(ctx);
+      }
+      this.drawWater(ctx, !!bgImg);
+      this.drawAngler(ctx);
       this.drawRodAndFloat(ctx);
       this.drawParticles(ctx);
       ctx.restore();
@@ -548,15 +558,18 @@
       });
     }
 
-    drawWater(ctx) {
+    drawWater(ctx, skipBase) {
       const s = this.spot;
-      const g = ctx.createLinearGradient(0, HORIZON, 0, SCENE_BOTTOM);
-      g.addColorStop(0, s.waterTop);
-      g.addColorStop(1, s.waterBottom);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, HORIZON, W, SCENE_BOTTOM - HORIZON);
+      if (!skipBase) {
+        const g = ctx.createLinearGradient(0, HORIZON, 0, SCENE_BOTTOM);
+        g.addColorStop(0, s.waterTop);
+        g.addColorStop(1, s.waterBottom);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, HORIZON, W, SCENE_BOTTOM - HORIZON);
+      }
 
       // 水面碎光
+      if (!skipBase) {
       ctx.lineCap = 'round';
       for (let i = 0; i < 9; i += 1) {
         const y = HORIZON + 26 + i * 44;
@@ -585,6 +598,7 @@
         ctx.ellipse(556 + wob, y, w, 3.4, 0, 0, Math.PI * 2);
         ctx.fill();
       }
+      }
 
       // 涟漪
       this.ripples.forEach((r) => {
@@ -605,7 +619,7 @@
         const dir = this.state === 'fight' ? (Math.sin(this.t * 6) > 0 ? 1 : -1) : -1;
         const fx = this.floatX + Math.sin(this.t * 1.4) * 56;
         const fy = this.floatY + 96;
-        ctx.globalAlpha = 0.45;
+        ctx.globalAlpha = 0.55;
         GW.fishArt.drawFish(ctx, this.fish, fx, fy, 40, {
           dir,
           wag: Math.sin(this.t * 8) * 0.3,
@@ -617,17 +631,16 @@
       // 鱼被拉出水（拉锯后期）
       if (this.state === 'fight' && this.progress > 45 && this.fish) {
         const lift = (this.progress - 45) / 55;
-        const fx = this.floatX + 10;
-        const fy = this.floatY - 40 * lift + Math.sin(this.t * 9) * 10;
-        GW.fishArt.drawFish(ctx, this.fish, fx, fy, 52, {
+        const fx = this.floatX + 8;
+        const fy = this.floatY - 46 * lift + Math.sin(this.t * 9) * 9;
+        const swing = Math.sin(this.t * 6) * 0.18;
+        GW.fishArt.drawFish(ctx, this.fish, fx, fy, 62, {
           dir: -1,
-          wag: Math.sin(this.t * 12) * 0.4,
+          wag: swing,
           expr: 'shock',
           glow: this.fish.rarity === 'legend' || this.fish.rarity === 'epic'
         });
-        ctx.globalAlpha = 0.6;
-        this.spawnSplash(fx, fy + 30, 1);
-        ctx.globalAlpha = 1;
+        this.spawnSplash(fx, this.floatY + 24, 1);
       }
     }
 
@@ -655,11 +668,22 @@
       ctx.strokeStyle = '#3A2412';
       ctx.lineWidth = 5;
       ctx.stroke();
+    }
+
+    drawAngler(ctx) {
+      // 站立阴影，压住画面让阿柴不飘
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(this.angler.x + 4, this.angler.y + 2, 54 * this.angler.s, 14 * this.angler.s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(28,20,10,0.28)';
+      ctx.filter = 'blur(6px)';
+      ctx.fill();
+      ctx.restore();
 
       GW.mascot.drawMascot(ctx, {
-        x: ANGLER.x,
-        y: ANGLER.y,
-        s: ANGLER.s,
+        x: this.angler.x,
+        y: this.angler.y,
+        s: this.angler.s,
         expr: this.expr,
         bob: this.bob,
         lean: this.state === 'fight' ? -0.12 + Math.sin(this.t * 10) * 0.02 : 0,
@@ -668,7 +692,7 @@
     }
 
     drawRodAndFloat(ctx) {
-      const tip = ROD_TIP;
+      const tip = this.tip;
       let fx = this.floatX;
       let fy = this.floatY;
 
@@ -695,10 +719,10 @@
 
       // 竿：卡通弯竿
       const bend = this.state === 'fight' ? 0.9 + this.tension / 120 : 0.5;
-      const ctrl = { x: HAND.x + 150 + bend * 40, y: HAND.y - 120 - bend * 40 };
+      const ctrl = { x: this.hand.x + 150 + bend * 40, y: this.hand.y - 120 - bend * 40 };
       const rodPath = () => {
         ctx.beginPath();
-        ctx.moveTo(HAND.x, HAND.y);
+        ctx.moveTo(this.hand.x, this.hand.y);
         ctx.quadraticCurveTo(ctrl.x, ctrl.y, tip.x, tip.y);
       };
       rodPath();
@@ -707,7 +731,7 @@
       ctx.lineCap = 'round';
       ctx.stroke();
       rodPath();
-      const rg = ctx.createLinearGradient(HAND.x, HAND.y, tip.x, tip.y);
+      const rg = ctx.createLinearGradient(this.hand.x, this.hand.y, tip.x, tip.y);
       rg.addColorStop(0, '#8A5428');
       rg.addColorStop(0.5, '#F0D9A8');
       rg.addColorStop(1, '#FFF3D0');
@@ -717,14 +741,14 @@
 
       // 渔轮
       ctx.beginPath();
-      ctx.arc(HAND.x + 24, HAND.y + 26, 22, 0, Math.PI * 2);
+      ctx.arc(this.hand.x + 24, this.hand.y + 26, 22, 0, Math.PI * 2);
       ctx.fillStyle = '#FFC94D';
       ctx.fill();
       ctx.strokeStyle = '#2B1A0E';
       ctx.lineWidth = 6;
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(HAND.x + 24, HAND.y + 26, 7, 0, Math.PI * 2);
+      ctx.arc(this.hand.x + 24, this.hand.y + 26, 7, 0, Math.PI * 2);
       ctx.fillStyle = '#2B1A0E';
       ctx.fill();
 
@@ -1064,7 +1088,7 @@
         // 鱼的大特写
         const scale = 1 + Math.min(0.25, this.resultT * 0.6);
         ctx.save();
-        ctx.translate(360, py + 290);
+        ctx.translate(360, py + 268);
         ctx.scale(scale, scale);
         GW.fishArt.drawFish(ctx, this.fish, 0, 0, 112, {
           dir: -1,
@@ -1124,3 +1148,7 @@
 
   GW.FishingScene = FishingScene;
 })();
+
+
+
+

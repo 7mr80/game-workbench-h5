@@ -135,7 +135,8 @@
         ctx.fillStyle = entry ? rarity.color : 'rgba(120,130,140,0.35)';
         ctx.fill();
 
-        GW.fishArt.drawFish(ctx, fish, x + 88, y + 70, 42, {
+        GW.fishArt.drawFish(ctx, fish, x + 86, y + 72, 40, {
+          maxW: 104,
           dir: -1,
           silhouette: !entry,
           expr: 'idle',
@@ -180,3 +181,4 @@
 
   GW.AlbumScene = AlbumScene;
 })();
+

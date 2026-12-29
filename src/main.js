@@ -6,7 +6,21 @@
   const H = 1280;
 
   // 资源清单：新增素材在这里登记，代码里用 id 取
-  GW.MANIFEST = [{ id: 'logo', type: 'image', src: 'art/ui/logo.svg' }];
+  GW.MANIFEST = [
+    { id: 'logo', type: 'image', src: 'art/ui/logo.svg' },
+    { id: 'bg-pond', type: 'image', src: 'art/bg/pond.jpg' },
+    { id: 'bg-river', type: 'image', src: 'art/bg/river.jpg' },
+    { id: 'bg-harbor', type: 'image', src: 'art/bg/harbor.jpg' },
+    { id: 'char-sneaky', type: 'image', src: 'art/char/sneaky.png' },
+    { id: 'char-hold', type: 'image', src: 'art/char/hold.png' },
+    { id: 'char-grit', type: 'image', src: 'art/char/grit.png' },
+    { id: 'char-shock', type: 'image', src: 'art/char/shock.png' },
+    { id: 'char-joy', type: 'image', src: 'art/char/joy.png' },
+    { id: 'char-cry', type: 'image', src: 'art/char/cry.png' },
+    { id: 'fish-oval', type: 'image', src: 'art/fish/oval.png' },
+    { id: 'fish-long', type: 'image', src: 'art/fish/long.png' },
+    { id: 'fish-round', type: 'image', src: 'art/fish/round.png' }
+  ];
 
   GW.VERSION = '0.3.0';
 
@@ -126,3 +140,5 @@
     }
   });
 })();
+
+

@@ -24,7 +24,8 @@
       grassDark: '#3E8F2A',
       hill: '#7FCB6A',
       wood: '#B4763E',
-      weights: { common: 66, rare: 26, epic: 7, legend: 1 }
+      weights: { common: 66, rare: 26, epic: 7, legend: 1 },
+      stage: { ax: 152, ay: 792, as: 0.95, tipX: 556, tipY: 300, castX: 476, castY: 470 }
     },
     {
       id: 'river',
@@ -39,7 +40,8 @@
       grassDark: '#3F9130',
       hill: '#69C08F',
       wood: '#A96B35',
-      weights: { common: 50, rare: 32, epic: 15, legend: 3 }
+      weights: { common: 50, rare: 32, epic: 15, legend: 3 },
+      stage: { ax: 120, ay: 806, as: 0.92, tipX: 560, tipY: 286, castX: 470, castY: 452 }
     },
     {
       id: 'harbor',
@@ -54,7 +56,8 @@
       grassDark: '#5A8A3C',
       hill: '#D79A6A',
       wood: '#8E5A2E',
-      weights: { common: 34, rare: 34, epic: 24, legend: 8 }
+      weights: { common: 34, rare: 34, epic: 24, legend: 8 },
+      stage: { ax: 130, ay: 800, as: 0.95, tipX: 566, tipY: 296, castX: 486, castY: 456 }
     }
   ];
 
@@ -157,4 +160,5 @@
 
   GW.DATA = { RARITY, SPOTS, RODS, BAITS, FISH, bySpot, rollFish, pickRarity };
 })();
+
 

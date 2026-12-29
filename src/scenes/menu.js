@@ -181,44 +181,55 @@
       const save = this.deps.save;
       const data = GW.DATA;
 
-      // 天空 + 水面
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#8FD8F7');
-      g.addColorStop(0.32, '#C9EEFF');
-      g.addColorStop(0.6, '#6FC94A');
-      g.addColorStop(0.78, '#3FC0DB');
-      g.addColorStop(1, '#1E7FA6');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
+      // 背景：优先用池塘实景图，铺满整屏并加柔光蒙版保证卡片可读
+      const bgImg = this.deps.assets.img('bg-pond');
+      if (bgImg) {
+        const sc = H / bgImg.height;
+        const bw = bgImg.width * sc;
+        ctx.drawImage(bgImg, (W - bw) / 2, 0, bw, H);
+        const veil = ctx.createLinearGradient(0, 0, 0, H);
+        veil.addColorStop(0, 'rgba(232,248,255,0.28)');
+        veil.addColorStop(0.3, 'rgba(255,252,240,0.52)');
+        veil.addColorStop(0.72, 'rgba(255,250,232,0.42)');
+        veil.addColorStop(1, 'rgba(255,246,220,0.5)');
+        ctx.fillStyle = veil;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#8FD8F7');
+        g.addColorStop(0.32, '#C9EEFF');
+        g.addColorStop(0.6, '#6FC94A');
+        g.addColorStop(0.78, '#3FC0DB');
+        g.addColorStop(1, '#1E7FA6');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
 
-      // 太阳
-      ctx.beginPath();
-      ctx.arc(600, 90, 54, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,244,180,0.95)';
-      ctx.fill();
-
-      // 云
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      for (let i = 0; i < 3; i += 1) {
-        const x = ((i * 300 + this.t * 8) % (W + 200)) - 100;
-        const y = 60 + i * 34;
         ctx.beginPath();
-        ctx.arc(x, y, 26, 0, Math.PI * 2);
-        ctx.arc(x + 30, y - 10, 20, 0, Math.PI * 2);
-        ctx.arc(x + 56, y + 4, 22, 0, Math.PI * 2);
+        ctx.arc(600, 90, 54, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,244,180,0.95)';
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (let i = 0; i < 3; i += 1) {
+          const x = ((i * 300 + this.t * 8) % (W + 200)) - 100;
+          const y = 60 + i * 34;
+          ctx.beginPath();
+          ctx.arc(x, y, 26, 0, Math.PI * 2);
+          ctx.arc(x + 30, y - 10, 20, 0, Math.PI * 2);
+          ctx.arc(x + 56, y + 4, 22, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#7FCB6A';
+        ctx.beginPath();
+        ctx.moveTo(0, 520);
+        ctx.quadraticCurveTo(180, 400, 380, 510);
+        ctx.quadraticCurveTo(560, 430, 720, 512);
+        ctx.lineTo(W, 560);
+        ctx.lineTo(0, 560);
+        ctx.closePath();
         ctx.fill();
       }
-
-      // 山
-      ctx.fillStyle = '#7FCB6A';
-      ctx.beginPath();
-      ctx.moveTo(0, 520);
-      ctx.quadraticCurveTo(180, 400, 380, 510);
-      ctx.quadraticCurveTo(560, 430, 720, 512);
-      ctx.lineTo(W, 560);
-      ctx.lineTo(0, 560);
-      ctx.closePath();
-      ctx.fill();
 
       // 顶部资源条
       GW.draw.chip(ctx, 24, 20, 300, 64, '🪙 ' + save.get('coins', 0), { size: 32 });
@@ -338,48 +349,43 @@
 
     drawSpotThumb(ctx, x, y, w, h, spot, unlocked) {
       const data = GW.DATA;
+      const bgImg = this.deps.assets.img('bg-' + spot.id);
       ctx.save();
       GW.draw.roundRect(ctx, x, y, w, h, 18);
       ctx.clip();
 
-      const sky = ctx.createLinearGradient(0, y, 0, y + h * 0.55);
-      sky.addColorStop(0, spot.sky[0]);
-      sky.addColorStop(1, spot.sky[1]);
-      ctx.fillStyle = sky;
-      ctx.fillRect(x, y, w, h * 0.55);
+      if (bgImg) {
+        const sh = bgImg.height * 0.46;
+        const sy = bgImg.height * 0.12;
+        const sw = sh * (w / h);
+        const sx = (bgImg.width - sw) * 0.18;
+        ctx.drawImage(bgImg, sx, sy, sw, sh, x, y, w, h);
+      } else {
+        const sky = ctx.createLinearGradient(0, y, 0, y + h * 0.55);
+        sky.addColorStop(0, spot.sky[0]);
+        sky.addColorStop(1, spot.sky[1]);
+        ctx.fillStyle = sky;
+        ctx.fillRect(x, y, w, h * 0.55);
 
-      const water = ctx.createLinearGradient(0, y + h * 0.45, 0, y + h);
-      water.addColorStop(0, spot.waterTop);
-      water.addColorStop(1, spot.waterBottom);
-      ctx.fillStyle = water;
-      ctx.fillRect(x, y + h * 0.45, w, h);
+        const water = ctx.createLinearGradient(0, y + h * 0.45, 0, y + h);
+        water.addColorStop(0, spot.waterTop);
+        water.addColorStop(1, spot.waterBottom);
+        ctx.fillStyle = water;
+        ctx.fillRect(x, y + h * 0.45, w, h);
 
-      // 远山
-      ctx.fillStyle = spot.hill;
-      ctx.beginPath();
-      ctx.ellipse(x + w * 0.3, y + h * 0.48, w * 0.42, h * 0.22, 0, Math.PI, 0);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(x + w * 0.82, y + h * 0.5, w * 0.36, h * 0.18, 0, Math.PI, 0);
-      ctx.fill();
-
-      // 波纹
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = spot.hill;
         ctx.beginPath();
-        ctx.moveTo(x + 8 + i * 6, y + h * 0.62 + i * 13);
-        ctx.lineTo(x + w - 12 - i * 4, y + h * 0.62 + i * 13);
-        ctx.stroke();
+        ctx.ellipse(x + w * 0.3, y + h * 0.48, w * 0.42, h * 0.22, 0, Math.PI, 0);
+        ctx.fill();
       }
 
-      // 小鱼剪影
+      // 小鱼剪影标出这个钓点的代表鱼
       const sample = data.FISH.find((f) => f.spot === spot.id);
       if (sample) {
-        GW.fishArt.drawFish(ctx, sample, x + w * 0.42, y + h * 0.74, 17, {
-          alpha: 0.92,
+        GW.fishArt.drawFish(ctx, sample, x + w * 0.42, y + h * 0.72, 15, {
+          alpha: 0.95,
           expr: 'idle',
-          wag: this.t
+          wag: Math.sin(this.t * 2) * 0.3
         });
       }
 

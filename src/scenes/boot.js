@@ -20,6 +20,8 @@
             if (!ok) this.failed += 1;
           })
           .then((res) => {
+            if (GW.mascot && GW.mascot.setImages) GW.mascot.setImages(this.deps.assets.images);
+            if (GW.fishArt && GW.fishArt.setImages) GW.fishArt.setImages(this.deps.assets.images);
             this.progress = 1;
             this.failed = res.failed;
             this.readyAt = this.elapsed;
@@ -82,3 +84,5 @@
 
   GW.BootScene = BootScene;
 })();
+
+
