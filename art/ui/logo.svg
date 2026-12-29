@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="游戏工作台">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4b7bff" />
+      <stop offset="0.55" stop-color="#2f55e0" />
+      <stop offset="1" stop-color="#12306e" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)" />
+  <rect x="4" y="4" width="120" height="60" rx="30" fill="url(#sheen)" />
+
+  <!-- 四模块角标：程序 / 美术 / UI / 音乐 -->
+  <g fill="#05070f" fill-opacity="0.55">
+    <rect x="22" y="22" width="20" height="20" rx="7" />
+    <rect x="86" y="22" width="20" height="20" rx="7" />
+    <rect x="22" y="86" width="20" height="20" rx="7" />
+    <rect x="86" y="86" width="20" height="20" rx="7" />
+  </g>
+
+  <path d="M54 44 L92 64 L54 84 Z" fill="#ffffff" fill-opacity="0.96" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+</svg>
