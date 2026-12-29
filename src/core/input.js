@@ -10,7 +10,7 @@
       this.height = o.logicalHeight || 720;
       this.keys = new Set();
       this.pressedKeys = new Set();
-      this.pointer = { x: 0, y: 0, down: false, pressed: false, released: false, touch: false, moved: false };
+      this.pointer = { x: 0, y: 0, down: false, pressed: false, released: false, touch: false, moved: false, taps: 0 };
       this.joystick = { x: 0, y: 0, active: false, originX: 0, originY: 0, radius: 90 };
       this._dragPointerId = null;
       this._joyPointerId = null;
@@ -68,18 +68,9 @@
       this.pointer.y = p.y;
       this.pointer.down = true;
       this.pointer.pressed = true;
+      this.pointer.taps = (this.pointer.taps || 0) + 1;
       this.pointer.touch = e.pointerType === 'touch';
-
-      // 左半屏偏下的触摸区域激活虚拟摇杆
-      const isTouch = e.pointerType === 'touch';
-      if (isTouch && p.x < this.width * 0.5 && this._joyPointerId === null) {
-        this._joyPointerId = e.pointerId;
-        this.joystick.active = true;
-        this.joystick.originX = p.x;
-        this.joystick.originY = p.y;
-        this.joystick.x = 0;
-        this.joystick.y = 0;
-      }
+      // 竖屏游戏不用摇杆，保留字段仅为兼容
     }
 
     _onPointerMove(e) {
@@ -132,6 +123,7 @@
       this.pointer.pressed = false;
       this.pointer.released = false;
       this.pointer.moved = false;
+      this.pointer.taps = 0;
     }
   }
 

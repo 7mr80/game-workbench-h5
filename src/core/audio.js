@@ -8,7 +8,15 @@
     start: { type: 'triangle', from: 523, to: 784, dur: 0.18, gain: 0.22, arp: [0, 0.08, 0.16] },
     catch: { type: 'square', from: 520, to: 300, dur: 0.1, gain: 0.2 },
     miss: { type: 'sawtooth', from: 260, to: 90, dur: 0.22, gain: 0.16 },
-    over: { type: 'triangle', from: 440, to: 110, dur: 0.55, gain: 0.2 }
+    over: { type: 'triangle', from: 440, to: 110, dur: 0.55, gain: 0.2 },
+    // 钓鱼玩法
+    swing: { type: 'sine', from: 920, to: 240, dur: 0.16, gain: 0.12 },
+    splash: { type: 'triangle', from: 340, to: 120, dur: 0.2, gain: 0.14 },
+    bite: { type: 'square', from: 900, to: 640, dur: 0.09, gain: 0.2 },
+    hook: { type: 'sawtooth', from: 300, to: 760, dur: 0.13, gain: 0.16 },
+    reel: { type: 'square', from: 1280, to: 980, dur: 0.035, gain: 0.045 },
+    break: { type: 'sawtooth', from: 620, to: 60, dur: 0.3, gain: 0.2 },
+    win: { type: 'triangle', from: 523, to: 1046, dur: 0.16, gain: 0.2, arp: [0, 0.09, 0.18, 0.27] }
   };
 
   // 占位 BGM：A 小调五声音阶琶音 + 低音铺底，循环一小节推进

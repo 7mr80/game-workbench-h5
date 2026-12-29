@@ -3,9 +3,14 @@
   const GW = window.GW;
 
   const DEFAULTS = {
-    version: 1,
-    bestScore: 0,
-    plays: 0,
+    version: 3,
+    coins: 150,
+    rodLevel: 1,
+    bait: 'worm',
+    spot: 'pond',
+    spots: ['pond'],
+    dex: {},
+    best: { weight: 0, name: '' },
     muted: false
   };
 
@@ -22,8 +27,9 @@
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return {};
         if (parsed.version !== DEFAULTS.version) {
-          // 版本升级时保留可迁移字段
-          return { bestScore: parsed.bestScore || 0, plays: parsed.plays || 0, muted: !!parsed.muted };
+          // 版本升级只保留确实存在的可迁移字段，缺的走默认值
+          const keep = { muted: parsed.muted, coins: parsed.coins, rodLevel: parsed.rodLevel, dex: parsed.dex, spot: parsed.spot, spots: parsed.spots, bait: parsed.bait, best: parsed.best };
+          return Object.fromEntries(Object.entries(keep).filter(([, v]) => v !== undefined));
         }
         return parsed;
       } catch (err) {

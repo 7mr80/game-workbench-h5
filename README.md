@@ -40,7 +40,7 @@ game-workbench/
 │  ├─ serve.mjs          零依赖本地服务器
 │  └─ pack-taptap.ps1    打包成可上传的 zip
 ├─ docs/                 四模块规范 + 上架流程
-└─ .github/workflows/    push 后自动构建并发布到 GitHub Pages
+└─ ci/pages.yml          GitHub Pages 自动发布工作流（见 docs/06 启用）
 ```
 
 ## 四模块边界

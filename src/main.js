@@ -2,13 +2,13 @@
 (function () {
   const GW = (window.GW = window.GW || {});
 
-  const W = 1280;
-  const H = 720;
+  const W = 720;
+  const H = 1280;
 
   // 资源清单：新增素材在这里登记，代码里用 id 取
   GW.MANIFEST = [{ id: 'logo', type: 'image', src: 'art/ui/logo.svg' }];
 
-  GW.VERSION = '0.1.0';
+  GW.VERSION = '0.3.0';
 
   function showFatal(message) {
     const canvas = document.getElementById('stage');
@@ -67,7 +67,6 @@
     const ui = new GW.UILayer();
     const input = new GW.Input(canvas, { logicalWidth: W, logicalHeight: H });
     audio.muted = save.get('muted', false);
-
     const deps = { audio, assets, save, ui, input, canvas };
     const scenes = new GW.SceneManager(deps);
     deps.scenes = scenes;
@@ -75,7 +74,8 @@
     scenes
       .register('boot', new GW.BootScene())
       .register('menu', new GW.MenuScene())
-      .register('play', new GW.PlayScene());
+      .register('album', new GW.AlbumScene())
+      .register('fishing', new GW.FishingScene());
 
     scenes.switchTo('boot');
 
@@ -104,7 +104,13 @@
     window.addEventListener('keydown', unlockAudio);
 
     window.addEventListener('error', (e) => {
-      console.error('[fatal]', e.error || e.message);
+      console.error('[fatal]', e.error || e.message, e.filename, e.lineno);
+      const where = (e.filename || '').split('/').pop();
+      showFatal((e.message || '未知错误') + (where ? ' @' + where + ':' + e.lineno : ''));
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      console.error('[fatal-promise]', e.reason);
+      showFatal('异步错误：' + (e.reason && e.reason.message ? e.reason.message : e.reason));
     });
 
     window.GW_DEBUG = { loop, scenes, deps };

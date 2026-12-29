@@ -9,13 +9,13 @@
     <meta name="theme-color" content="#05070f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>游戏工作台 · 框架自检</title>
+    <title>浮漂物语 · 钓鱼游戏</title>
     <link rel="icon" href="art/ui/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/ui.css" />
   </head>
   <body>
     <div id="app">
-      <canvas id="stage" width="1280" height="720" aria-label="游戏画面"></canvas>
+      <canvas id="stage" width="720" height="1280" aria-label="浮漂物语 钓鱼游戏画面"></canvas>
     </div>
     <p id="tip">若长时间白屏，请打开浏览器控制台查看报错，或用 <code>node tools/serve.mjs</code> 起本地服务再访问。</p>
     <noscript>需要开启 JavaScript 才能运行。</noscript>
@@ -28,9 +28,13 @@
     <script src="src/core/ui.js"></script>
     <script src="src/core/scene.js"></script>
     <script src="src/core/save.js"></script>
+    <script src="src/data/fish.js"></script>
+    <script src="src/render/fish-art.js"></script>
+    <script src="src/render/mascot.js"></script>
     <script src="src/scenes/boot.js"></script>
     <script src="src/scenes/menu.js"></script>
-    <script src="src/scenes/play.js"></script>
+    <script src="src/scenes/album.js"></script>
+    <script src="src/scenes/fishing.js"></script>
     <script src="src/main.js"></script>
   </body>
 </html>
