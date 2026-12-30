@@ -37,7 +37,8 @@
       this.castT = 0;
       const stage = this.spot.stage || {};
       this.angler = { x: stage.ax === undefined ? ANGLER.x : stage.ax, y: stage.ay === undefined ? ANGLER.y : stage.ay, s: stage.as || ANGLER.s };
-      this.hand = { x: this.angler.x + 22, y: this.angler.y - 150 };
+      const HANG = 380 * this.angler.s; // 角色总高，手和竿按比例挂在拳头上
+      this.hand = { x: this.angler.x + 0.336 * HANG, y: this.angler.y - 0.366 * HANG };
       this.tip = { x: stage.tipX === undefined ? ROD_TIP.x : stage.tipX, y: stage.tipY === undefined ? ROD_TIP.y : stage.tipY };
       this.castFrom = { x: this.hand.x, y: this.hand.y };
       this.castTo = { x: stage.castX === undefined ? 470 : stage.castX, y: stage.castY === undefined ? 470 : stage.castY };
@@ -671,23 +672,32 @@
     }
 
     drawAngler(ctx) {
-      // 站立阴影，压住画面让阿柴不飘
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(this.angler.x + 4, this.angler.y + 2, 54 * this.angler.s, 14 * this.angler.s, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(28,20,10,0.28)';
-      ctx.filter = 'blur(6px)';
-      ctx.fill();
-      ctx.restore();
+      // 姿态取自状态机：抛竿甩出、咬钩惊起、拉锯俯身、上鱼弹跳、跑鱼垮掉
+      let poseState = 'aim';
+      if (this.state === 'fight') poseState = 'fight';
+      else if (this.state === 'bite') poseState = 'bite';
+      else if (this.state === 'cast') poseState = 'cast';
+      else if (this.state === 'result') poseState = this.resultKind === 'win' ? 'win' : 'lose';
+
+      const extra = {};
+      if (poseState === 'cast') {
+        // 从后仰蓄力甩到前扑，0.55 秒完成
+        const p = Math.min(1, this.castT / 0.55);
+        extra.bend = 0.12 - p * 0.24;
+        extra.lean = 0.06 - p * 0.14;
+      }
+
+      const pose = GW.mascot.poseFor(poseState === 'cast' ? 'aim' : poseState, this.t, {
+        tension: this.tension,
+        extra
+      });
 
       GW.mascot.drawMascot(ctx, {
         x: this.angler.x,
         y: this.angler.y,
         s: this.angler.s,
         expr: this.expr,
-        bob: this.bob,
-        lean: this.state === 'fight' ? -0.12 + Math.sin(this.t * 10) * 0.02 : 0,
-        sweat: this.state === 'fight'
+        pose
       });
     }
 

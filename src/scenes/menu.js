@@ -321,13 +321,17 @@
         { size: 18, color: 'rgba(58,36,18,0.65)', shadow: false }
       );
 
-      // 阿柴在标题旁贱兮兮地站台
+      // 阿柴在标题旁贱兮兮地站台（呼吸 + 轻微摆动，不投地面影子）
+      const menuPose = GW.mascot.poseFor('aim', this.t, {
+        extra: { bob: Math.sin(this.t * 1.8) * 4, sway: Math.sin(this.t * 1.3) * 0.02 }
+      });
       GW.mascot.drawMascot(ctx, {
         x: 654,
         y: 262,
         s: 0.5,
         expr: this.t % 6 < 4 ? 'sneaky' : 'joy',
-        bob: Math.sin(this.t * 2.2) * 2
+        pose: menuPose,
+        shadow: false
       });
 
       this.deps.ui.draw(ctx);

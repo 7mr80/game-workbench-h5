@@ -19,7 +19,17 @@
     { id: 'char-cry', type: 'image', src: 'art/char/cry.png' },
     { id: 'fish-oval', type: 'image', src: 'art/fish/oval.png' },
     { id: 'fish-long', type: 'image', src: 'art/fish/long.png' },
-    { id: 'fish-round', type: 'image', src: 'art/fish/round.png' }
+    { id: 'fish-round', type: 'image', src: 'art/fish/round.png' },
+    // 分层素材：头/身/手/尾，用于骨骼合成
+    { id: 'head-sneaky', type: 'image', src: 'art/char/parts/head-sneaky.png' },
+    { id: 'head-grit', type: 'image', src: 'art/char/parts/head-grit.png' },
+    { id: 'head-shock', type: 'image', src: 'art/char/parts/head-shock.png' },
+    { id: 'head-hold', type: 'image', src: 'art/char/parts/head-hold.png' },
+    { id: 'head-joy', type: 'image', src: 'art/char/parts/head-joy.png' },
+    { id: 'head-cry', type: 'image', src: 'art/char/parts/head-cry.png' },
+    { id: 'char-body', type: 'image', src: 'art/char/parts/body.png' },
+    { id: 'char-arm', type: 'image', src: 'art/char/parts/arm.png' },
+    { id: 'char-tail', type: 'image', src: 'art/char/parts/tail.png' }
   ];
 
   GW.VERSION = '0.3.0';
