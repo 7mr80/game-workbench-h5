@@ -243,8 +243,8 @@
       });
 
       // 标题
-      GW.draw.banner(ctx, 110, 116, 500, 92, '浮漂物语', { size: 56 });
-      GW.draw.text(ctx, '疯狂钓鱼佬 · 一条都不许跑', W / 2, 248, {
+      GW.draw.banner(ctx, 110, 116, 500, 92, '疯狂的阿柴钓鱼佬', { size: 46 });
+      GW.draw.text(ctx, '阿柴说：一条都不许跑', W / 2, 248, {
         size: 22,
         align: 'center',
         color: '#0F5A78',

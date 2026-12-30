@@ -53,7 +53,7 @@
         ctx.fill();
       }
 
-      GW.draw.banner(ctx, 110, 470, 500, 96, '浮漂物语', { size: 56 });
+      GW.draw.banner(ctx, 110, 470, 500, 96, '疯狂的阿柴钓鱼佬', { size: 48 });
       GW.draw.text(ctx, '正在准备鱼竿…', W / 2, 640, { size: 26, align: 'center', color: '#0F5A78', weight: 700, shadow: false });
 
       const barW = 420;
